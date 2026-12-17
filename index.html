@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Showcase de la embobinadora automática de fleje plástico desarrollada para Elipack. Diseño mecánico, automatización, interfaz de operación y resultados de banco.">
+  <meta name="theme-color" content="#0b2728">
+  <title>Embobinadora automática de fleje plástico · Elipack</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="identity" href="#inicio" aria-label="Elipack, inicio">Elipack<span> / PAI</span></a>
+      <nav aria-label="Secciones del proyecto">
+        <a href="#sistema">Sistema</a>
+        <a href="#operacion">Operación</a>
+        <a href="#pruebas">Pruebas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio" aria-labelledby="titulo">
+      <div class="wrap hero-grid">
+        <div class="hero-content">
+          <p class="context">Proyecto de Aplicación de Ingeniería</p>
+          <h1 id="titulo">Embobinadora automática de fleje plástico</h1>
+          <p class="hero-description">Un prototipo para formar rollos de zuncho con un peso objetivo, medir el material que avanza y guiar al operario desde el cambio de core hasta el fin de rollo.</p>
+          <a class="button" href="#sistema">Explorar el sistema <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="hero-figure">
+          <img src="assets/embobinadora-cad.png" width="684" height="721" alt="Vista isométrica del ensamble frontal de la embobinadora, con bastidor, núcleo, rodillos y tensor." fetchpriority="high">
+          <figcaption><span>Diseño mecánico del prototipo</span><span>Vista frontal isométrica</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <dl class="wrap machine-specs">
+      <div><dt>Core</dt><dd>16 y 20 cm</dd></div>
+      <div><dt>Encoder en cuadratura</dt><dd>2.400 cuentas/vuelta</dd></div>
+      <div><dt>Polea de metraje</dt><dd>0,314 m/vuelta</dd></div>
+    </dl>
+
+    <section class="wrap section" id="sistema" aria-labelledby="sistema-titulo">
+      <div class="section-heading">
+        <h2 id="sistema-titulo">Qué integra la máquina</h2>
+        <p>El diseño reúne el recorrido del fleje, el accionamiento del core y la medición en un mismo sistema.</p>
+      </div>
+      <div class="system-grid">
+        <article class="system-card">
+          <h3>Diseño mecánico</h3>
+          <p>Bastidor, rodillos, tensor y bandeja de pesaje. El riel transversal está previsto para repartir el fleje a lo ancho del core.</p>
+        </article>
+        <article class="system-card">
+          <h3>Control y accionamientos</h3>
+          <p>Un PLC Kinco coordina las lecturas y el accionamiento principal. En banco se ensayó una relación proporcional entre la posición del tensor, medida con láser, y la frecuencia de mando del servo.</p>
+        </article>
+        <article class="system-card">
+          <h3>Pesaje y metraje</h3>
+          <p>Dos celdas miden la reacción en un mismo apoyo. El programa corrige la lectura según el ancho del core. Un encoder en la polea convierte la rotación en metros de avance neto.</p>
+        </article>
+        <article class="system-card">
+          <h3>Interfaz de operación</h3>
+          <p>La HMI reúne configuración de lote, operación, cambio de core, alarmas, diagnóstico y resumen. Hay una pantalla separada para las pruebas de banco.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="operation" id="operacion" aria-labelledby="operacion-titulo">
+      <div class="wrap section">
+        <div class="section-heading">
+          <h2 id="operacion-titulo">Del core vacío al rollo terminado</h2>
+          <p>La secuencia diseñada para el operario conserva el peso del core dentro del objetivo y descuenta el aporte de la tapa.</p>
+        </div>
+        <div class="operation-grid">
+          <div class="steps">
+            <details name="ciclo" open>
+              <summary>Tarar el eje libre</summary>
+              <p>Retirar el rollo, el core y la tapa. La primera captura fija la referencia del eje libre.</p>
+            </details>
+            <details name="ciclo">
+              <summary>Confirmar el core vacío</summary>
+              <p>Colocar el core del ancho seleccionado, todavía sin tapa. La lectura respecto a la tara determina su peso.</p>
+            </details>
+            <details name="ciclo">
+              <summary>Confirmar la tapa</summary>
+              <p>Colocar la tapa y registrar cuánto cambia la lectura respecto al core solo. Ese aporte se compensa durante el pesaje.</p>
+            </details>
+            <details name="ciclo">
+              <summary>Embobinar hasta el objetivo</summary>
+              <p>Seguir el peso conjunto de core y zuncho. El diseño del ciclo contempla detener el giro, verificar el peso en reposo y avisar el fin de rollo.</p>
+            </details>
+          </div>
+          <figure class="hmi-figure">
+            <img src="assets/hmi-prototipo.png" width="1160" height="800" loading="lazy" alt="Prototipo de la HMI en la pantalla de cambio de core, con el tareo como primer paso.">
+            <figcaption>Maqueta de la HMI con datos de simulación.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="pruebas" aria-labelledby="pruebas-titulo">
+      <div class="section-heading">
+        <h2 id="pruebas-titulo">Pruebas de banco</h2>
+        <p>Los resultados corresponden a ensayos por función. El ciclo completo de producción y el avance real del fleje se validan por separado.</p>
+      </div>
+      <div class="evidence-grid">
+        <article class="evidence-card">
+          <h3>5 vueltas exactas</h3>
+          <p>En la prueba del servo, una orden de 25.000 pulsos produjo cinco vueltas a la salida de la reductora 10:1.</p>
+        </article>
+        <article class="evidence-card">
+          <h3>3,926 kg indicados</h3>
+          <p>En un ensayo con core de 16 cm, la referencia fue 3,885 kg y la diferencia observada fue de +41 g.</p>
+        </article>
+        <article class="evidence-card">
+          <h3>Puesta a cero en RUN</h3>
+          <p>El PLC reinicia el contador del encoder desde la HMI. El cálculo de metros se verificó en simulación con giros en ambos sentidos.</p>
+        </article>
+      </div>
+      <p class="test-note"><strong>Riel transversal.</strong> La revisión R92 incorpora una prueba de banco del eje con el driver DM556. La compilación se registró con cero errores y advertencias.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><strong>Embobinadora Elipack</strong><br>Proyecto de Aplicación de Ingeniería · Universidad Nacional de Colombia</p>
+      <a href="#inicio">Volver al inicio ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
